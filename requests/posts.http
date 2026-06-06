@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:3000/api
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywidXNlcm5hbWUiOiJNYW51ZWwuU2VndW5kb3QiLCJpYXQiOjE3ODAyODI3NjAsImV4cCI6MTc4MjAxMDc2MH0.Qata3oRRJzHyneCORZQJxRhahzcv3emB-ZWnN_hW2Ac
+@postId = 58
+
+### Get all posts
+GET {{baseUrl}}/posts
+Authorization: Bearer {{token}}
+
+### Like a post
+POST {{baseUrl}}/posts/{{postId}}/like
+Authorization: Bearer {{token}}
+
+### Unlike a post
+DELETE {{baseUrl}}/posts/{{postId}}/like
+Authorization: Bearer {{token}}
+
+### Bookmark a post
+POST {{baseUrl}}/posts/{{postId}}/bookmark
+Authorization: Bearer {{token}}
+
+### Unbookmark a post
+DELETE {{baseUrl}}/posts/{{postId}}/bookmark
+Authorization: Bearer {{token}}
+
+### Add comment to a post
+POST {{baseUrl}}/posts/{{postId}}/comments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+	"comment_text": "Test from rest client!"
+}
+
+### Delete a post
+DELETE {{baseUrl}}/posts/{{postId}}
+Authorization: Bearer {{token}}
